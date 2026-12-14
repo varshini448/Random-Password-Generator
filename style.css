@@ -1,13 +1,10 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
 
 :root {
-    --bg: #080D1A;
-    --surface: #111A2D;
     --primary: #9585FF;
     --cyan: #39D5F2;
-    --text: #F1F4FF;
-    --muted: #A1AEC7;
-    --border: rgba(155, 175, 225, 0.16);
+    --accent-gradient: linear-gradient(100deg, #7967F7, #318EDB);
+    --border: color-mix(in srgb, var(--text-color) 16%, transparent);
 }
 
 html,
@@ -16,30 +13,34 @@ body,
     font-family: 'DM Sans', sans-serif;
 }
 
+/* Theme-aware application background */
 .stApp {
     background:
-        radial-gradient(ellipse at 12% 5%, #30245B 0%, transparent 35%),
-        radial-gradient(ellipse at 90% 20%, #10334B 0%, transparent 32%),
-        linear-gradient(135deg, #080D1A, #10182B);
-    color: var(--text);
+        radial-gradient(ellipse at 12% 5%, rgba(121, 103, 247, 0.12), transparent 35%),
+        radial-gradient(ellipse at 90% 20%, rgba(57, 213, 242, 0.10), transparent 32%),
+        var(--background-color);
+    color: var(--text-color);
 }
 
+/* Main layout */
 [data-testid="stMainBlockContainer"] {
     max-width: 1180px;
     padding-top: 3rem;
     padding-bottom: 4rem;
 }
 
+/* Typography */
 h1,
 h2,
 h3 {
     font-family: 'Space Grotesk', sans-serif !important;
-    color: var(--text) !important;
+    color: var(--text-color) !important;
 }
 
 p,
 label {
-    color: var(--muted);
+    color: var(--text-color);
+    opacity: 0.78;
 }
 
 .hero {
@@ -49,10 +50,10 @@ label {
 .eyebrow {
     display: inline-block;
     padding: 8px 14px;
-    border: 1px solid #6256A8;
+    border: 1px solid var(--primary);
     border-radius: 30px;
-    background: #211B40;
-    color: #C0B6FF;
+    background: var(--secondary-background-color);
+    color: var(--primary);
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 2px;
@@ -62,7 +63,6 @@ label {
     font-size: clamp(40px, 5vw, 62px);
     font-weight: 700;
     margin: 20px 0 8px;
-    color: white !important;
 }
 
 .hero h1 span {
@@ -75,15 +75,17 @@ label {
     font-size: 16px;
 }
 
+/* Streamlit bordered containers */
 [data-testid="stVerticalBlockBorderWrapper"] {
-    background: rgba(17, 26, 45, 0.82);
+    background: var(--secondary-background-color);
     border: 1px solid var(--border);
     border-radius: 18px;
     padding: 20px;
 }
 
+/* Feature cards */
 .feature-card {
-    background: linear-gradient(135deg, #17223A, #101A2C);
+    background: var(--secondary-background-color);
     border: 1px solid var(--border);
     border-radius: 15px;
     padding: 19px;
@@ -93,11 +95,11 @@ label {
 
 .feature-card:hover {
     transform: translateY(-3px);
-    border-color: #8174D8;
+    border-color: var(--primary);
 }
 
 .feature-card span {
-    color: #A99AFF;
+    color: var(--primary);
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 1.5px;
@@ -114,25 +116,27 @@ label {
     margin-bottom: 0;
 }
 
+/* Configuration summary */
 .config-summary {
     padding: 13px;
     margin: 15px 0;
-    background: #17223A;
+    background: var(--secondary-background-color);
     border: 1px solid var(--border);
     border-radius: 10px;
-    color: var(--muted);
+    color: var(--text-color);
     font-size: 13px;
 }
 
 .config-summary b {
-    color: #B7AAFF;
+    color: var(--primary);
 }
 
+/* Buttons */
 .stButton>button {
     min-height: 49px;
     border: none;
     border-radius: 11px;
-    background: linear-gradient(100deg, #7967F7, #318EDB);
+    background: var(--accent-gradient);
     color: white;
     font-weight: 700;
     font-size: 15px;
@@ -147,49 +151,56 @@ label {
     box-shadow: 0 12px 28px #6458C955;
 }
 
+/* Inputs and controls */
 [data-testid="stSlider"] {
     padding-top: 8px;
 }
 
 [data-testid="stCheckbox"] label {
-    color: #E0E8F7 !important;
+    color: var(--text-color) !important;
+    opacity: 1;
 }
 
 [data-testid="stNumberInput"] input {
-    background: #101A2E;
-    color: white;
+    background: var(--secondary-background-color);
+    color: var(--text-color);
     border-radius: 9px;
 }
 
+/* Generated password display */
 [data-testid="stCode"] {
-    border: 1px solid #315B69;
+    border: 1px solid var(--border);
     border-radius: 12px;
-    background: #0B1728;
+    background: var(--secondary-background-color);
 }
 
 [data-testid="stCode"] code {
-    color: #83E6D1;
+    color: #159B83;
     font-size: 15px;
 }
 
+/* Metrics */
 [data-testid="stMetric"] {
-    background: #111D32;
+    background: var(--secondary-background-color);
     border: 1px solid var(--border);
     border-radius: 13px;
     padding: 15px;
 }
 
 [data-testid="stMetricValue"] {
-    color: #A99AFF;
+    color: var(--primary);
 }
 
+/* Progress bar */
 .stProgress>div>div>div>div {
-    background: linear-gradient(90deg, #7967F7, #39D5F2);
+    background: var(--accent-gradient);
 }
 
+/* Footer */
 .footer {
     text-align: center;
-    color: #71809D;
+    color: var(--text-color);
+    opacity: 0.55;
     font-size: 11px;
     letter-spacing: 2px;
     padding-top: 45px;
@@ -199,6 +210,7 @@ hr {
     border-color: var(--border);
 }
 
+/* Mobile responsiveness */
 @media (max-width: 700px) {
     [data-testid="stMainBlockContainer"] {
         padding: 1.2rem 1rem 2rem;
