@@ -1,0 +1,210 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+    --bg: #080D1A;
+    --surface: #111A2D;
+    --primary: #9585FF;
+    --cyan: #39D5F2;
+    --text: #F1F4FF;
+    --muted: #A1AEC7;
+    --border: rgba(155, 175, 225, 0.16);
+}
+
+html,
+body,
+[class*="css"] {
+    font-family: 'DM Sans', sans-serif;
+}
+
+.stApp {
+    background:
+        radial-gradient(ellipse at 12% 5%, #30245B 0%, transparent 35%),
+        radial-gradient(ellipse at 90% 20%, #10334B 0%, transparent 32%),
+        linear-gradient(135deg, #080D1A, #10182B);
+    color: var(--text);
+}
+
+[data-testid="stMainBlockContainer"] {
+    max-width: 1180px;
+    padding-top: 3rem;
+    padding-bottom: 4rem;
+}
+
+h1,
+h2,
+h3 {
+    font-family: 'Space Grotesk', sans-serif !important;
+    color: var(--text) !important;
+}
+
+p,
+label {
+    color: var(--muted);
+}
+
+.hero {
+    padding: 25px 0 38px;
+}
+
+.eyebrow {
+    display: inline-block;
+    padding: 8px 14px;
+    border: 1px solid #6256A8;
+    border-radius: 30px;
+    background: #211B40;
+    color: #C0B6FF;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.hero h1 {
+    font-size: clamp(40px, 5vw, 62px);
+    font-weight: 700;
+    margin: 20px 0 8px;
+    color: white !important;
+}
+
+.hero h1 span {
+    background: linear-gradient(90deg, #A99AFF, #39D5F2);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero p {
+    font-size: 16px;
+}
+
+[data-testid="stVerticalBlockBorderWrapper"] {
+    background: rgba(17, 26, 45, 0.82);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 20px;
+}
+
+.feature-card {
+    background: linear-gradient(135deg, #17223A, #101A2C);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 19px;
+    margin: 14px 0;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-3px);
+    border-color: #8174D8;
+}
+
+.feature-card span {
+    color: #A99AFF;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.feature-card h3 {
+    font-size: 18px;
+    margin: 10px 0 5px;
+}
+
+.feature-card p {
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 0;
+}
+
+.config-summary {
+    padding: 13px;
+    margin: 15px 0;
+    background: #17223A;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.config-summary b {
+    color: #B7AAFF;
+}
+
+.stButton>button {
+    min-height: 49px;
+    border: none;
+    border-radius: 11px;
+    background: linear-gradient(100deg, #7967F7, #318EDB);
+    color: white;
+    font-weight: 700;
+    font-size: 15px;
+    box-shadow: 0 8px 24px #6458C933;
+    transition: all 0.2s ease;
+}
+
+.stButton>button:hover {
+    color: white;
+    border: none;
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px #6458C955;
+}
+
+[data-testid="stSlider"] {
+    padding-top: 8px;
+}
+
+[data-testid="stCheckbox"] label {
+    color: #E0E8F7 !important;
+}
+
+[data-testid="stNumberInput"] input {
+    background: #101A2E;
+    color: white;
+    border-radius: 9px;
+}
+
+[data-testid="stCode"] {
+    border: 1px solid #315B69;
+    border-radius: 12px;
+    background: #0B1728;
+}
+
+[data-testid="stCode"] code {
+    color: #83E6D1;
+    font-size: 15px;
+}
+
+[data-testid="stMetric"] {
+    background: #111D32;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 15px;
+}
+
+[data-testid="stMetricValue"] {
+    color: #A99AFF;
+}
+
+.stProgress>div>div>div>div {
+    background: linear-gradient(90deg, #7967F7, #39D5F2);
+}
+
+.footer {
+    text-align: center;
+    color: #71809D;
+    font-size: 11px;
+    letter-spacing: 2px;
+    padding-top: 45px;
+}
+
+hr {
+    border-color: var(--border);
+}
+
+@media (max-width: 700px) {
+    [data-testid="stMainBlockContainer"] {
+        padding: 1.2rem 1rem 2rem;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+    }
+}
