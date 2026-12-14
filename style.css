@@ -1,22 +1,18 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
 
 /* ==========================================
-   VAULTKEY — LIGHT / DARK THEME SYSTEM
-   Uses Streamlit's active theme variables.
+   VAULTKEY — RESPONSIVE THEME-AWARE DESIGN
+   Streamlit controls theme colors.
+   CSS controls layout, typography and details.
 ========================================== */
 
 :root {
-    --vk-bg: var(--background-color, #EAF4F1);
-    --vk-surface: var(--secondary-background-color, #FFFFFF);
-    --vk-primary: var(--primary-color, #087F73);
-    --vk-text: var(--text-color, #243B38);
-
-    --vk-muted: color-mix(in srgb, var(--vk-text) 65%, transparent);
-    --vk-border: color-mix(in srgb, var(--vk-text) 16%, transparent);
-    --vk-soft: color-mix(in srgb, var(--vk-primary) 7%, var(--vk-surface));
-    --vk-soft-strong: color-mix(in srgb, var(--vk-primary) 14%, var(--vk-surface));
-    --vk-hover: color-mix(in srgb, var(--vk-primary) 82%, black);
-    --vk-shadow: 0 10px 30px color-mix(in srgb, var(--vk-text) 10%, transparent);
+    --vk-teal: #087F73;
+    --vk-teal-dark: #004E48;
+    --vk-mint: #9CE4D2;
+    --vk-border: rgba(128, 160, 150, 0.28);
+    --vk-radius: 16px;
+    --vk-shadow: 0 10px 30px rgba(20, 65, 55, 0.08);
 }
 
 /* ==========================================
@@ -36,38 +32,21 @@ h4,
 h5,
 h6 {
     font-family: 'Space Grotesk', sans-serif !important;
-    color: var(--vk-text) !important;
-}
-
-p,
-label {
-    color: var(--vk-muted);
 }
 
 [data-testid="stMarkdownContainer"] {
-    color: var(--vk-text);
+    font-family: 'DM Sans', sans-serif;
 }
 
-[data-testid="stMarkdownContainer"] p,
-[data-testid="stMarkdownContainer"] li {
-    color: var(--vk-text);
-}
+/* Do not force text or background colors globally.
+   Streamlit supplies these according to the selected theme. */
 
 /* ==========================================
-   APPLICATION BACKGROUND
+   APP LAYOUT
 ========================================== */
 
 .stApp {
-    background:
-        radial-gradient(ellipse at 10% 0%,
-            color-mix(in srgb, var(--vk-primary) 12%, transparent),
-            transparent 38%),
-        radial-gradient(ellipse at 95% 45%,
-            color-mix(in srgb, var(--vk-primary) 9%, transparent),
-            transparent 38%),
-        var(--vk-bg) !important;
-
-    color: var(--vk-text) !important;
+    background: transparent !important;
 }
 
 [data-testid="stAppViewContainer"],
@@ -87,10 +66,10 @@ label {
 
 .vk-header {
     background: linear-gradient(110deg,
-            color-mix(in srgb, var(--vk-primary) 75%, #003D36),
-            var(--vk-primary));
+            #004E48,
+            #087F73);
 
-    border-radius: 16px;
+    border-radius: var(--vk-radius);
     padding: 17px 25px;
     margin-bottom: 30px;
 
@@ -98,7 +77,7 @@ label {
     justify-content: space-between;
     align-items: center;
 
-    box-shadow: 0 8px 24px color-mix(in srgb, var(--vk-primary) 22%, transparent);
+    box-shadow: 0 8px 24px rgba(0, 75, 67, 0.18);
 }
 
 .vk-brand {
@@ -110,18 +89,18 @@ label {
 }
 
 .vk-brand span {
-    color: #A9E9D8 !important;
+    color: #9CE4D2 !important;
 }
 
 .vk-tagline {
-    color: #E0F5EE !important;
+    color: #D6F0E9 !important;
     font-size: 12px;
     letter-spacing: 1.2px;
     font-weight: 600;
 }
 
 /* ==========================================
-   HERO
+   HERO SECTION
 ========================================== */
 
 .hero {
@@ -130,9 +109,9 @@ label {
 
 .eyebrow {
     display: inline-block;
-    background: var(--vk-soft-strong);
-    color: var(--vk-primary) !important;
-    border: 1px solid var(--vk-border);
+    background: rgba(8, 127, 115, 0.09);
+    color: var(--vk-teal) !important;
+    border: 1px solid rgba(8, 127, 115, 0.20);
     border-radius: 30px;
     padding: 8px 14px;
     font-size: 11px;
@@ -141,7 +120,6 @@ label {
 }
 
 .hero h1 {
-    color: var(--vk-text) !important;
     font-family: 'Space Grotesk', sans-serif !important;
     font-size: clamp(38px, 5vw, 56px);
     font-weight: 700;
@@ -150,13 +128,13 @@ label {
 }
 
 .hero h1 span {
-    color: var(--vk-primary) !important;
+    color: var(--vk-teal) !important;
 }
 
 .hero p {
-    color: var(--vk-muted) !important;
     font-size: 16px;
     margin-top: 8px;
+    opacity: 0.75;
 }
 
 /* ==========================================
@@ -164,19 +142,19 @@ label {
 ========================================== */
 
 [data-testid="stVerticalBlockBorderWrapper"] {
-    background: var(--vk-surface) !important;
     border: 1px solid var(--vk-border) !important;
     border-radius: 17px !important;
     box-shadow: var(--vk-shadow);
     padding: 20px 22px;
 }
 
+/* Let Streamlit control card backgrounds. */
+
 /* ==========================================
    FEATURE CARDS
 ========================================== */
 
 .feature-card {
-    background: var(--vk-soft);
     border: 1px solid var(--vk-border);
     border-radius: 13px;
     padding: 17px;
@@ -193,23 +171,23 @@ label {
 }
 
 .feature-card span {
-    color: var(--vk-primary) !important;
+    color: var(--vk-teal);
     font-size: 10px;
     font-weight: 700;
     letter-spacing: 1.4px;
 }
 
 .feature-card h3 {
-    color: var(--vk-text) !important;
+    font-family: 'Space Grotesk', sans-serif;
     font-size: 17px;
     margin: 9px 0 5px;
 }
 
 .feature-card p {
-    color: var(--vk-muted) !important;
     font-size: 13px;
     line-height: 1.6;
     margin: 0;
+    opacity: 0.8;
 }
 
 /* ==========================================
@@ -219,103 +197,88 @@ label {
 .config-summary {
     padding: 13px 15px;
     margin: 14px 0;
-    background: var(--vk-soft-strong);
     border: 1px solid var(--vk-border);
+    border-left: 4px solid var(--vk-teal);
     border-radius: 10px;
-    color: var(--vk-text) !important;
     font-size: 13px;
 }
 
 .config-summary b {
-    color: var(--vk-primary) !important;
+    color: var(--vk-teal);
 }
 
 /* ==========================================
    BUTTONS
 ========================================== */
 
+/* Preserve Streamlit's native theme colors.
+   Only customize shape, spacing and interaction. */
+
 .stButton>button {
     min-height: 44px;
-    border: 1px solid var(--vk-primary) !important;
     border-radius: 10px !important;
-    background: var(--vk-primary) !important;
-    color: #FFFFFF !important;
+    font-family: 'DM Sans', sans-serif !important;
     font-weight: 700 !important;
-    transition: all 0.2s ease;
-}
-
-.stButton>button p {
-    color: #FFFFFF !important;
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
 }
 
 .stButton>button:hover {
-    background: var(--vk-hover) !important;
-    border-color: var(--vk-hover) !important;
-    color: #FFFFFF !important;
     transform: translateY(-1px);
-    box-shadow: 0 6px 15px color-mix(in srgb, var(--vk-primary) 22%, transparent);
-}
-
-.stButton>button:focus {
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--vk-primary) 25%, transparent) !important;
+    box-shadow: var(--vk-shadow);
 }
 
 /* ==========================================
-   INPUTS
+   INPUTS AND SELECT BOXES
 ========================================== */
+
+/* Do not override input foreground/background colors.
+   Native Streamlit theme provides readable contrast. */
 
 [data-testid="stTextInput"] input,
 [data-testid="stNumberInput"] input,
 [data-testid="stTextArea"] textarea,
 [data-testid="stSelectbox"] div[data-baseweb="select"]>div {
-    background: var(--vk-soft) !important;
-    color: var(--vk-text) !important;
-    border-color: var(--vk-border) !important;
     border-radius: 9px !important;
 }
 
-[data-testid="stTextInput"] input::placeholder,
-[data-testid="stNumberInput"] input::placeholder,
-[data-testid="stTextArea"] textarea::placeholder {
-    color: var(--vk-muted) !important;
+[data-testid="stSlider"] {
+    padding-top: 8px;
 }
 
-[data-testid="stSelectbox"] * {
-    color: var(--vk-text);
-}
+/* ==========================================
+   CHECKBOXES
+========================================== */
 
-[data-testid="stCheckbox"] label,
-[data-testid="stCheckbox"] p {
-    color: var(--vk-text) !important;
+[data-testid="stCheckbox"] {
+    padding-top: 2px;
+    padding-bottom: 2px;
 }
 
 /* ==========================================
    SLIDER
 ========================================== */
 
-[data-testid="stSlider"] {
-    padding-top: 8px;
-}
-
 [data-testid="stSlider"] [role="slider"] {
-    background: var(--vk-primary) !important;
-    border-color: var(--vk-primary) !important;
+    border-color: var(--vk-teal) !important;
 }
 
 /* ==========================================
    GENERATED PASSWORD DISPLAY
 ========================================== */
 
+/* Keep Streamlit's native code-block colors. */
+
 [data-testid="stCode"] {
-    background: var(--vk-soft) !important;
     border: 1px solid var(--vk-border) !important;
     border-radius: 10px !important;
+    overflow: hidden;
 }
 
 [data-testid="stCode"] pre,
 [data-testid="stCode"] code {
-    background: transparent !important;
-    color: var(--vk-primary) !important;
+    font-family: 'DM Sans', monospace !important;
     font-size: 14px;
 }
 
@@ -324,30 +287,20 @@ label {
 ========================================== */
 
 [data-testid="stMetric"] {
-    background: var(--vk-soft);
     border: 1px solid var(--vk-border);
     border-radius: 12px;
     padding: 14px;
 }
 
-[data-testid="stMetricLabel"] {
-    color: var(--vk-muted) !important;
-}
-
-[data-testid="stMetricValue"] {
-    color: var(--vk-primary) !important;
-}
-
-[data-testid="stMetricDelta"] {
-    color: var(--vk-muted) !important;
-}
+/* Keep metric text and backgrounds theme-controlled. */
 
 /* ==========================================
    PROGRESS BAR
 ========================================== */
 
-.stProgress>div>div>div>div {
-    background: var(--vk-primary) !important;
+.stProgress {
+    border-radius: 20px;
+    overflow: hidden;
 }
 
 /* ==========================================
@@ -355,8 +308,6 @@ label {
 ========================================== */
 
 [data-testid="stAlert"] {
-    background: var(--vk-soft) !important;
-    border: 1px solid var(--vk-border) !important;
     border-radius: 10px;
 }
 
@@ -365,13 +316,8 @@ label {
 ========================================== */
 
 [data-testid="stExpander"] {
-    background: var(--vk-surface) !important;
     border: 1px solid var(--vk-border) !important;
     border-radius: 12px !important;
-}
-
-[data-testid="stExpander"] summary {
-    color: var(--vk-text) !important;
 }
 
 /* ==========================================
@@ -379,15 +325,12 @@ label {
 ========================================== */
 
 [data-testid="stTabs"] button {
-    color: var(--vk-muted) !important;
-}
-
-[data-testid="stTabs"] button[aria-selected="true"] {
-    color: var(--vk-primary) !important;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
 }
 
 /* ==========================================
-   TABLES
+   DATAFRAMES AND TABLES
 ========================================== */
 
 [data-testid="stDataFrame"],
@@ -411,10 +354,10 @@ hr {
 
 .footer {
     text-align: center;
-    color: var(--vk-muted) !important;
     font-size: 11px;
     letter-spacing: 1.8px;
     padding: 35px 0 5px;
+    opacity: 0.7;
 }
 
 /* ==========================================
@@ -422,6 +365,7 @@ hr {
 ========================================== */
 
 @media (max-width: 700px) {
+
     [data-testid="stMainBlockContainer"] {
         padding: 1rem 1rem 2rem;
     }
@@ -445,6 +389,10 @@ hr {
     }
 
     [data-testid="stVerticalBlockBorderWrapper"] {
+        padding: 14px;
+    }
+
+    .feature-card {
         padding: 14px;
     }
 }
