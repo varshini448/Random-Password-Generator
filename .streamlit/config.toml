@@ -1,2 +1,18 @@
+
 [client]
 toolbarMode = "viewer"
+
+[theme]
+base = "light"
+primaryColor = "#087F73"
+backgroundColor = "#EAF4F1"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#243B38"
+borderColor = "#D5E4DF"
+
+[theme.dark]
+primaryColor = "#48B7A3"
+backgroundColor = "#071A16"
+secondaryBackgroundColor = "#102923"
+textColor = "#E5F3EE"
+borderColor = "#31564B"
